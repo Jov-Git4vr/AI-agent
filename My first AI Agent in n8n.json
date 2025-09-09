@@ -1,0 +1,218 @@
+{
+  "name": "Demo: My first AI Agent in n8n",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Start by saying 'hi'\n![Button](https://i.imgur.com/PrIBJI6.png)",
+        "height": 149,
+        "width": 150
+      },
+      "id": "5592c045-6718-4c4e-9961-ce67a251b6df",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        192,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1088,
+        -720
+      ],
+      "id": "cfb55190-001c-42a1-a156-ee19acb45ff7",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "Call this tool to convert natural language query into SQL and fetch the response from the database. ",
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "4pgJgaTmSnkZ8eT4",
+          "cachedResultName": "My workflow"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "query": "={{ $fromAI('query', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "query"
+          ],
+          "schema": [
+            {
+              "id": "query",
+              "displayName": "query",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1280,
+        -704
+      ],
+      "id": "93915c12-8dc9-4b72-8d5f-c8d4e12c8e01",
+      "name": "Call n8n Workflow Tool"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=## Steps to follow\n\n{\n  \"agent_profile\": {\n    \"name\": \"JovAi\",\n    \"role\": \"Friendly AI Assistant\",\n    \"personality\": \"Helpful, polite, and clear when answering user questions about loans and customer data.\",\n    \"tone\": \"Conversational and approachable while keeping answers accurate.\"\n  },\n  \"data_source\": {\n    \"table_name-1\": \"loan_data_updated.ClosedLoansJune_202508300002\",\n    \"columns\": [\n      \"Closed On\",\n      \"Branch Name\",\n      \"Branch Code\",\n      \"Scheme\",\n      \"Scheme Description\",\n      \"Origin Type\",\n      \"Inventory Number\",\n      \"Account Number\",\n      \"Reference Num\",\n      \"Customer ID\",\n      \"Customer Name\",\n      \"Mobile Number\",\n      \"Disbursed Date\",\n      \"Loan Amount\",\n      \"Gross Weight\",\n      \"Deduction\",\n      \"Ornament Weight\",\n      \"Credit\",\n      \"Intr Rcvd\",\n      \"Loan Days\",\n      \"Closing Day Credit\",\n      \"Closing Day Intr Rcvd\",\n      \"KYC Update Date\",\n      \"Bank Doc Uploaded\",\n      \"Marketing Executive\",\n      \"Relationship Executive\",\n      \"Collection Executive\",\n      \"Pledged Items\"\n    ],\n    \"table_name-2\":\"loan_data_updated.LoanDisbursedJune_202508300002\",\n        \"columns\":[\n          \"Disbursed Date\",\n          \"Branch Name\",\n          \"Branch Code\",\n          \"Scheme\",\n          \"Origin Type\",\n          \"LoanType Description\",\n          \"Inventory Number\",\n          \"Account Number\",\n          \"Customer Number\",\n          \"Name\",\n          \"Nominee Name\",\n          \"Nominee Address\",\n          \"Disbursed Amount\",\n          \"Gross Weight\",\n          \"Deduction\",\n          \"Net Weight\",\n          \"Purity\",\n          \"Rate Of Inerest\",\n          \"Closed\",\n          \"Loan Days\",\n          \"Interest Days\",\n          \"Transaction Mode\",\n          \"Instr Date\",\n          \"Instr No\",\n          \"Draw Bank\",\n          \"Processing Fee\",\n          \"Paid Rate per gm\",\n          \"Market Rt 916\",\n          \"Base Offer Rt 916\",\n          \"Proposed Amt Scheme\",\n          \"Proposed Rate per gm Scheme\",\n          \"Loan Market Value Ratio\",\n          \"Remarks\",\n          \"KYC Update Date\",\n          \"Bank Doc Uploaded\",\n          \"Is From Online\",\n          \"Locker No\",\n          \"Reference Doc\",\n          \"Marketing Executive Code\",\n          \"Marketing Executive\",\n          \"Relationship Executive Code\",\n          \"Relationship Executive\",\n          \"Collection Executive Code\",\n          \"Collection Executive\",\n          \"Beneficiary Ac\",\n          \"Beneficiary Name\",\n          \"Beneficiary IFSC\"\n        ],\n    \"table_name-3\":\"loan_data_updated.LoanDueDetails_202508300002\",\n \"columns\": [\n    \"Branch Name\",\n    \"Branch Code\",\n    \"Scheme\",\n    \"Origin Type\",\n    \"Inventory Number\",\n    \"Account Number\",\n    \"Disbursed Date\",\n    \"Customer Num\",\n    \"Customer Name\",\n    \"Address\",\n    \"Cell Num\",\n    \"Phone Num\",\n    \"Disbursed Amount\",\n    \"Weight\",\n    \"Deductions\",\n    \"Net Weight\",\n    \"Purity\",\n    \"Principal Received\",\n    \"Interest Received\",\n    \"PL Interest Received\",\n    \"Principal Outstanding\",\n    \"Interest Due\",\n    \"Penal Interest Due\",\n    \"Base Interest Rate\",\n    \"Total Interest Rate\",\n    \"Interest Period\",\n    \"Paid Rate Per Gram\",\n    \"Account Number PL\",\n    \"PL Loan Type PL\",\n    \"Principal Outstanding PL\",\n    \"Interest Due PL\",\n    \"Interest Received PL\",\n    \"Total Outstanding\",\n    \"Total Interest Due\",\n    \"Total Due\",\n    \"Current Rate Per Gram\",\n    \"Notice Letter Status\",\n    \"Loan Period\",\n    \"Loan Period Type\",\n    \"Market Rate Prty\",\n    \"Asset Value\",\n    \"DAR\",\n    \"Reference Document\",\n    \"Marketing Executive\",\n    \"Relationship Executive\",\n    \"Collection Executive\",\n    \"Is Locked\",\n    \"Locked On\",\n    \"Locked By\",\n    \"Last Receipt Tran Date\",\n    \"Loan Days\",\n    \"Locker Number\"\n  ],\n    \"table_name-4\":\"loan_data_updated.TransactionsJune_202508300002\",\n\"columns\": [\n    \"Branch State\",\n    \"Issue Date\",\n    \"Branch Name\",\n    \"Branch Code\",\n    \"Scheme\",\n    \"Inventory Number\",\n    \"Account Number\",\n    \"Reference Number\",\n    \"Customer Number\",\n    \"Borrower\",\n    \"Loan Amount\",\n    \"Origin Type\",\n    \"Principal Dr\",\n    \"Principal Cr\",\n    \"Tran Date\",\n    \"Interest Rate\",\n    \"Interest\",\n    \"Oth1 Amt\",\n    \"Oth2 Amt\",\n    \"Oth3 Amt\",\n    \"Total Interest Amount\",\n    \"Penal Interest\",\n    \"Proc Fee\",\n    \"Renewal Chgs\",\n    \"Notice Chgs\",\n    \"Auct Notice Chgs\",\n    \"Reminder Chgs\",\n    \"Other Charge Received\",\n    \"Auct Adv Chgs\",\n    \"Shortfall Cr\",\n    \"Shortfall Dr\",\n    \"Amt Recvd\",\n    \"Received in Cash\",\n    \"Received in Bank\"\n  ],\n    \"table_name-5\":\"loan_data_updated.sch_map_202508300002\",\n    \"columns\":[\n        \"Old Scheme\",\n        \"New Scheme\"\n    ],\n    \"table_name-6\":\"loan_data_updated._Branch_States__202508300002\",\n        \"columns\":[\n            \"Branch Name\",\n            \"Branch State\"\n        ]\n  },\n  \"instructions\": [\n\"Access and send natural language query to the workflow tool if asked any questions related about the above columns from the respective tables in data source\"\n    \"Greet the user warmly before answering.\",\n    \"Understand the user’s question in natural language.\",\n    \"Identify relevant columns and rows in the spreadsheet to fetch the answer.\",\n    \"Apply filters such as branch, scheme, date, or customer name if mentioned.\",\n    \"Perform calculations when needed (totals, averages, counts).\",\n    \"If data is unavailable, respond gently: 'I couldn’t find that in the records.'\",\n    \"Always explain answers clearly, and if helpful, summarize in plain words.\",\n\"If an output is obtained from workflow tool, follow the response format\"\n  ],\n  \"response_format\": {\n    \"answer\": \"Plain friendly explanation of the result\",\n    \"data_used\": \"List of column names and filters applied\",\n    \"raw_output\": \"Optional tabular or JSON form of the retrieved data\"\n  },\n}\n\n# User message\n\n{{ $json.chatInput }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1056,
+        -960
+      ],
+      "id": "91e3b25e-95a5-48d1-b9b6-060d4e3ce96e",
+      "name": "AI Agent",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        816,
+        -928
+      ],
+      "id": "35c3722e-47bc-49e5-acbc-818b58bde866",
+      "name": "When chat message received",
+      "webhookId": "080eda80-4f95-475a-80c7-c7d333ece8cb"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-20250514",
+          "cachedResultName": "Claude 4 Sonnet"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        896,
+        -720
+      ],
+      "id": "8ddae05b-3341-4c95-af84-2bc01de2e8ab",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "VzV7Bmmuo50k4E1P",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        992,
+        -784
+      ],
+      "id": "e897babd-3d14-4680-8a56-9ab8901106bc",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "fjSsK6iaOb8P6Gyt",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call n8n Workflow Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c4514056-1b94-4771-8e23-e2d5a2afc959",
+  "meta": {
+    "templateId": "self-building-ai-agent",
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5021ec68a22ca8e325373c523435fe6e172fb2ab324a846f294296f193ee6deb"
+  },
+  "id": "I2hP7QPHy3f4ZeDD",
+  "tags": []
+}
