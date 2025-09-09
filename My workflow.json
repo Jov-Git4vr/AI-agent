@@ -1,0 +1,218 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "query"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -256,
+        0
+      ],
+      "id": "ca648971-99de-4351-89f9-d19e677508c8",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={\n  \"task\": \"Generate SQL queries using input  {{ $json.query }} \",\n  \"table data\": {\n    \"table-1\": \"loan_data_updated.ClosedLoansJune_202508300002\",\n    {\n  \"fields\": [\n    { \"name\": \"Closed On\", \"type\": \"TIMESTAMP\" },\n    { \"name\": \"Branch Name\", \"type\": \"STRING\" },\n    { \"name\": \"Branch Code\", \"type\": \"STRING\" },\n    { \"name\": \"Scheme\", \"type\": \"STRING\" },\n    { \"name\": \"Scheme Description\", \"type\": \"STRING\" },\n    { \"name\": \"Origin Type\", \"type\": \"STRING\" },\n    { \"name\": \"Inventory Number\", \"type\": \"INTEGER\" },\n    { \"name\": \"Account Number\", \"type\": \"FLOAT\" },\n    { \"name\": \"Reference Num\", \"type\": \"STRING\" },\n    { \"name\": \"Customer ID\", \"type\": \"INTEGER\" },\n    { \"name\": \"Customer Name\", \"type\": \"STRING\" },\n    { \"name\": \"Mobile Number\", \"type\": \"STRING\" },\n    { \"name\": \"Disbursed Date\", \"type\": \"TIMESTAMP\" },\n    { \"name\": \"Loan Amount\", \"type\": \"INTEGER\" },\n    { \"name\": \"Gross Weight\", \"type\": \"FLOAT\" },\n    { \"name\": \"Deduction\", \"type\": \"FLOAT\" },\n    { \"name\": \"Ornament Weight\", \"type\": \"FLOAT\" },\n    { \"name\": \"Credit\", \"type\": \"INTEGER\" },\n    { \"name\": \"Intr Rcvd\", \"type\": \"INTEGER\" },\n    { \"name\": \"Loan Days\", \"type\": \"INTEGER\" },\n    { \"name\": \"Closing Day Credit\", \"type\": \"INTEGER\" },\n    { \"name\": \"Closing Day Intr Rcvd\", \"type\": \"INTEGER\" },\n    { \"name\": \"KYC Update Date\", \"type\": \"STRING\" },\n    { \"name\": \"Bank Doc Uploaded\", \"type\": \"INTEGER\" },\n    { \"name\": \"Marketing Executive\", \"type\": \"STRING\" },\n    { \"name\": \"Relationship Executive\", \"type\": \"STRING\" },\n    { \"name\": \"Collection Executive\", \"type\": \"STRING\" },\n    { \"name\": \"Pledged Items\", \"type\": \"STRING\" }\n  ]\n},\n    \"table-2\":\"loan_data_updated.LoanDisbursedJune_202508300002\",\n{\n  \"fields\": [\n    { \"name\": \"Disbursed Date\", \"type\": \"TIMESTAMP\" },\n    { \"name\": \"Branch Name\", \"type\": \"STRING\" },\n    { \"name\": \"Branch Code\", \"type\": \"STRING\" },\n    { \"name\": \"Scheme\", \"type\": \"STRING\" },\n    { \"name\": \"Origin Type\", \"type\": \"STRING\" },\n    { \"name\": \"LoanType Description\", \"type\": \"STRING\" },\n    { \"name\": \"Inventory Number\", \"type\": \"INTEGER\" },\n    { \"name\": \"Account Number\", \"type\": \"FLOAT\" },\n    { \"name\": \"Customer Number\", \"type\": \"INTEGER\" },\n    { \"name\": \"Name\", \"type\": \"STRING\" },\n    { \"name\": \"Nominee Name\", \"type\": \"STRING\" },\n    { \"name\": \"Nominee Address\", \"type\": \"STRING\" },\n    { \"name\": \"Disbursed Amount\", \"type\": \"INTEGER\" },\n    { \"name\": \"Gross Weight\", \"type\": \"FLOAT\" },\n    { \"name\": \"Deduction\", \"type\": \"FLOAT\" },\n    { \"name\": \"Net Weight\", \"type\": \"FLOAT\" },\n    { \"name\": \"Purity\", \"type\": \"FLOAT\" },\n    { \"name\": \"Rate Of Interest\", \"type\": \"FLOAT\" },\n    { \"name\": \"Closed\", \"type\": \"INTEGER\" },\n    { \"name\": \"Loan Days\", \"type\": \"INTEGER\" },\n    { \"name\": \"Interest Days\", \"type\": \"INTEGER\" },\n    { \"name\": \"Transaction Mode\", \"type\": \"STRING\" },\n    { \"name\": \"Instr Date\", \"type\": \"STRING\" },\n    { \"name\": \"Instr No\", \"type\": \"STRING\" },\n    { \"name\": \"Draw Bank\", \"type\": \"STRING\" },\n    { \"name\": \"Processing Fee\", \"type\": \"INTEGER\" },\n    { \"name\": \"Paid Rate per gm\", \"type\": \"FLOAT\" },\n    { \"name\": \"Market Rt 916\", \"type\": \"INTEGER\" },\n    { \"name\": \"Base Offer Rt 916\", \"type\": \"INTEGER\" },\n    { \"name\": \"Proposed Amt Scheme\", \"type\": \"INTEGER\" },\n    { \"name\": \"Proposed Rate per gm Scheme\", \"type\": \"FLOAT\" },\n    { \"name\": \"Loan Market Value Ratio\", \"type\": \"FLOAT\" },\n    { \"name\": \"Remarks\", \"type\": \"STRING\" },\n    { \"name\": \"KYC Update Date\", \"type\": \"STRING\" },\n    { \"name\": \"Bank Doc Uploaded\", \"type\": \"INTEGER\" },\n    { \"name\": \"Is From Online\", \"type\": \"INTEGER\" },\n    { \"name\": \"Locker No\", \"type\": \"STRING\" },\n    { \"name\": \"Reference Doc\", \"type\": \"STRING\" },\n    { \"name\": \"Marketing Executive Code\", \"type\": \"STRING\" },\n    { \"name\": \"Marketing Executive\", \"type\": \"STRING\" },\n    { \"name\": \"Relationship Executive Code\", \"type\": \"STRING\" },\n    { \"name\": \"Relationship Executive\", \"type\": \"STRING\" },\n    { \"name\": \"Collection Executive Code\", \"type\": \"STRING\" },\n    { \"name\": \"Collection Executive\", \"type\": \"STRING\" },\n    { \"name\": \"Beneficiary Ac\", \"type\": \"FLOAT\" },\n    { \"name\": \"Beneficiary Name\", \"type\": \"STRING\" },\n    { \"name\": \"Beneficiary IFSC\", \"type\": \"STRING\" }\n  ]\n},\n    \"table-3\":\"loan_data_updated.LoanDueDetails_202508300002\",\n{\n  \"fields\": [\n    { \"name\": \"Branch Name\", \"type\": \"STRING\" },\n    { \"name\": \"Branch Code\", \"type\": \"STRING\" },\n    { \"name\": \"Scheme\", \"type\": \"STRING\" },\n    { \"name\": \"Origin Type\", \"type\": \"STRING\" },\n    { \"name\": \"Inventory Number\", \"type\": \"INTEGER\" },\n    { \"name\": \"Account Number\", \"type\": \"FLOAT\" },\n    { \"name\": \"Disbursed Date\", \"type\": \"TIMESTAMP\" },\n    { \"name\": \"Customer Num\", \"type\": \"INTEGER\" },\n    { \"name\": \"Customer Name\", \"type\": \"STRING\" },\n    { \"name\": \"Address\", \"type\": \"STRING\" },\n    { \"name\": \"Cell Num\", \"type\": \"INTEGER\" },\n    { \"name\": \"Phone Num\", \"type\": \"FLOAT\" },\n    { \"name\": \"Disbursed Amount\", \"type\": \"INTEGER\" },\n    { \"name\": \"Weight\", \"type\": \"FLOAT\" },\n    { \"name\": \"Deductions\", \"type\": \"FLOAT\" },\n    { \"name\": \"Net Weight\", \"type\": \"FLOAT\" },\n    { \"name\": \"Purity\", \"type\": \"FLOAT\" },\n    { \"name\": \"Principal Received\", \"type\": \"INTEGER\" },\n    { \"name\": \"Interest Received\", \"type\": \"INTEGER\" },\n    { \"name\": \"PL Interest Received\", \"type\": \"STRING\" },\n    { \"name\": \"Principal Outstanding\", \"type\": \"INTEGER\" },\n    { \"name\": \"Interest Due\", \"type\": \"INTEGER\" },\n    { \"name\": \"Penal Interest Due\", \"type\": \"INTEGER\" },\n    { \"name\": \"Base Interest Rate\", \"type\": \"FLOAT\" },\n    { \"name\": \"Total Interest Rate\", \"type\": \"FLOAT\" },\n    { \"name\": \"Interest Period\", \"type\": \"STRING\" },\n    { \"name\": \"Paid Rate Per Gram\", \"type\": \"FLOAT\" },\n    { \"name\": \"Account Number PL\", \"type\": \"STRING\" },\n    { \"name\": \"PL Loan Type PL\", \"type\": \"STRING\" },\n    { \"name\": \"Principal Outstanding PL\", \"type\": \"INTEGER\" },\n    { \"name\": \"Interest Due PL\", \"type\": \"STRING\" },\n    { \"name\": \"Interest Received PL\", \"type\": \"STRING\" },\n    { \"name\": \"Total Outstanding\", \"type\": \"INTEGER\" },\n    { \"name\": \"Total Interest Due\", \"type\": \"INTEGER\" },\n    { \"name\": \"Total Due\", \"type\": \"INTEGER\" },\n    { \"name\": \"Current Rate Per Gram\", \"type\": \"FLOAT\" },\n    { \"name\": \"Notice Letter Status\", \"type\": \"STRING\" },\n    { \"name\": \"Loan Period\", \"type\": \"INTEGER\" },\n    { \"name\": \"Loan Period Type\", \"type\": \"STRING\" },\n    { \"name\": \"Market Rate Prty\", \"type\": \"FLOAT\" },\n    { \"name\": \"Asset Value\", \"type\": \"FLOAT\" },\n    { \"name\": \"DAR\", \"type\": \"FLOAT\" },\n    { \"name\": \"Reference Document\", \"type\": \"STRING\" },\n    { \"name\": \"Marketing Executive\", \"type\": \"STRING\" },\n    { \"name\": \"Relationship Executive\", \"type\": \"STRING\" },\n    { \"name\": \"Collection Executive\", \"type\": \"STRING\" },\n    { \"name\": \"Is Locked\", \"type\": \"STRING\" },\n    { \"name\": \"Locked On\", \"type\": \"STRING\" },\n    { \"name\": \"Locked By\", \"type\": \"STRING\" },\n    { \"name\": \"Last Receipt Tran Date\", \"type\": \"TIMESTAMP\" },\n    { \"name\": \"Loan Days\", \"type\": \"INTEGER\" },\n    { \"name\": \"Locker Number\", \"type\": \"STRING\" }\n  ]\n},\n    \"table-4\":\"loan_data_updated.TransactionsJune_202508300002\",\n{\n  \"fields\": [\n    { \"name\": \"Branch State\", \"type\": \"STRING\" },\n    { \"name\": \"Issue Date\", \"type\": \"DATE\" },\n    { \"name\": \"Branch Name\", \"type\": \"STRING\" },\n    { \"name\": \"Branch Code\", \"type\": \"STRING\" },\n    { \"name\": \"Scheme\", \"type\": \"STRING\" },\n    { \"name\": \"Inventory Number\", \"type\": \"INTEGER\" },\n    { \"name\": \"Account Number\", \"type\": \"FLOAT\" },\n    { \"name\": \"Reference Number\", \"type\": \"STRING\" },\n    { \"name\": \"Customer Number\", \"type\": \"INTEGER\" },\n    { \"name\": \"Borrower\", \"type\": \"STRING\" },\n    { \"name\": \"Loan Amount\", \"type\": \"INTEGER\" },\n    { \"name\": \"Origin Type\", \"type\": \"STRING\" },\n    { \"name\": \"Principal Dr\", \"type\": \"INTEGER\" },\n    { \"name\": \"Principal Cr\", \"type\": \"INTEGER\" },\n    { \"name\": \"Tran Date\", \"type\": \"TIMESTAMP\" },\n    { \"name\": \"Interest Rate\", \"type\": \"FLOAT\" },\n    { \"name\": \"Interest\", \"type\": \"INTEGER\" },\n    { \"name\": \"Oth1 Amt\", \"type\": \"INTEGER\" },\n    { \"name\": \"Oth2 Amt\", \"type\": \"INTEGER\" },\n    { \"name\": \"Oth3 Amt\", \"type\": \"INTEGER\" },\n    { \"name\": \"Total Interest Amount\", \"type\": \"INTEGER\" },\n    { \"name\": \"Penal Interest\", \"type\": \"INTEGER\" },\n    { \"name\": \"Proc Fee\", \"type\": \"INTEGER\" },\n    { \"name\": \"Renewal Chgs\", \"type\": \"INTEGER\" },\n    { \"name\": \"Notice Chgs\", \"type\": \"INTEGER\" },\n    { \"name\": \"Auct Notice Chgs\", \"type\": \"INTEGER\" },\n    { \"name\": \"Reminder Chgs\", \"type\": \"INTEGER\" },\n    { \"name\": \"Other Charge Received\", \"type\": \"INTEGER\" },\n    { \"name\": \"Auct Adv Chgs\", \"type\": \"INTEGER\" },\n    { \"name\": \"Shortfall Cr\", \"type\": \"INTEGER\" },\n    { \"name\": \"Shortfall Dr\", \"type\": \"INTEGER\" },\n    { \"name\": \"Amt Recvd\", \"type\": \"INTEGER\" },\n    { \"name\": \"Received in Cash\", \"type\": \"STRING\" },\n    { \"name\": \"Received in Bank\", \"type\": \"INTEGER\" }\n  ]\n  },\n    \"table-5\":\"loan_data_updated.sch_map_202508300002\",\n{\n  \"fields\": [\n    { \"name\": \"Old Scheme\", \"type\": \"STRING\" },\n    { \"name\": \"New Scheme\", \"type\": \"STRING\" },\n},\n \"table-5\":\"loan_data_updated._Branch_States__202508300002\",\n{\n  \"fields\": [\n    { \"name\": \"Branch Name\", \"type\": \"STRING\" },\n    { \"name\": \"Branch State\", \"type\": \"STRING\" },\n}\n  },\n  \"instructions\": [\n    \"Interpret  {{ $json.query }} and generate SQL QUERY ONLY\",\n\"Identify key words from query which match with the field names to access which table\",\n    \"Identify which column(s) in the table contain the relevant data.\",\n    \"Generate ONLY sql queries  {{ $json.query }}\",\n\"Use only backticks(`) for field names in the query\",\n\"Avoid '\\n' and use just space ie ' ' instead\n    \"If a calculation is requested (e.g., total loan amount, average loan days), compute it using the relevant columns.\",\n    \"If a filter is implied (e.g., by branch, by customer, by scheme), apply it to the dataset.\",\n    \"If the query cannot be generated from available input, respond with NULL.\",\n    \"Always return the answer in a SQL QUERY.\",\n\"Avoid using 'sql' in the beginning\",\n\"put 'AS uwu' after 'SELECT <variables>\",\n]\n",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        -64,
+        0
+      ],
+      "id": "1eec703e-5ef6-4724-9820-11fb53d9d660",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst convertedItems = items.map((item) => {\n  const uwu = item?.json?.uwu;\n  return { text: `The value of uwu is ${uwu}` };\n});\nreturn convertedItems;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        0
+      ],
+      "id": "a17c3a49-142f-4ad6-9361-fd6b700f6567",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-20250514",
+          "cachedResultName": "Claude 4 Sonnet"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        -144,
+        208
+      ],
+      "id": "f6ce6ed2-fbdb-417b-ac3b-70c187f83f54",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "VzV7Bmmuo50k4E1P",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst keywords = [\"DELETE\", \"ALTER\", \"MODIFY\"];\n\nconst updatedItems = items.map((item) => {\n  const text = item?.json?.text;\n  const containsKeyword = keywords.some((keyword) => text.includes(keyword));\n  return containsKeyword ? { text: \"\" } : item;\n});\n\nreturn updatedItems;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        288,
+        0
+      ],
+      "id": "68fe53e4-c0be-4b71-b460-8bdd805562c5",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "projectId": {
+          "__rl": true,
+          "value": "centering-line-471008-n3",
+          "mode": "list",
+          "cachedResultName": "My First Project",
+          "cachedResultUrl": "https://console.cloud.google.com/bigquery?project=centering-line-471008-n3"
+        },
+        "sqlQuery": "{{ $json.text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleBigQuery",
+      "typeVersion": 2.1,
+      "position": [
+        496,
+        0
+      ],
+      "id": "6c29afaa-d32d-4eba-9485-6f36183476bd",
+      "name": "Execute a SQL query",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "75XoaF7JaqvA0sv3",
+          "name": "Google BigQuery account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        192
+      ],
+      "id": "8b7413fc-2a6f-43c6-8de9-7239347a69ce",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "fjSsK6iaOb8P6Gyt",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        []
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4a93e795-0523-458c-a4b0-1dee2c374bd3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5021ec68a22ca8e325373c523435fe6e172fb2ab324a846f294296f193ee6deb"
+  },
+  "id": "4pgJgaTmSnkZ8eT4",
+  "tags": []
+}
