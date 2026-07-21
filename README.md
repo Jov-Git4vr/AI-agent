@@ -72,3 +72,10 @@ Before publishing or pushing updates:
 
 * Ensure no hardcoded Google Cloud Service Account keys or API secrets are included in the JSON exports.
 * The workflow relies on n8n credential IDs (`credentials.id`), which are safe to share publicly as they do not expose actual key values.
+
+
+## 🖼️ Workflow Preview
+![Main AI Agent Workflow](Jov-Git4vr/AI-agent/Demo/IMG-20250910-WA0002.jpg)
+(Jov-Git4vr/AI-agent/Demo/IMG-20250910-WA0003.jpg)
+(Jov-Git4vr/AI-agent/Demo/IMG-20250910-WA0004.jpg)
+(Jov-Git4vr/AI-agent/Demo/IMG-20250910-WA0005.jpg)
