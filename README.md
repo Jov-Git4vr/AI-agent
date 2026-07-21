@@ -75,4 +75,4 @@ Before publishing or pushing updates:
 
 
 ## 🖼️ Workflow Preview
-![Main AI Agent Workflow](Jov-Git4vr/AI-agent/Demo/IMG-20250910-WA0002.jpg)
+![Main AI Agent Workflow](Demo/IMG-20250910-WA0002.jpg)
